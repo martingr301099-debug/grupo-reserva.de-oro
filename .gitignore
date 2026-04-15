@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.local
+*.sqlite
+*.sqlite-journal
+*.db
+data/
+dist/
+build/
+.DS_Store
+npm-debug.log*
+yarn-error.log*
+.vscode/
+.idea/
+coverage/
+tmp/

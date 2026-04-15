@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flujo de Capital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <!--
+    Esta es una landing mínima. Para usar el componente React de client/flujo-capital.jsx
+    puedes integrarlo con Vite / Next, o el admin puede usar directamente los endpoints:
+
+      GET  /api/dashboard
+      GET  /api/movimientos
+      POST /api/movimientos
+      GET  /api/export/csv
+      GET  /api/export/pdf
+
+    El registro por WhatsApp es automático: envía un mensaje (texto o audio) al número
+    conectado a Twilio y el backend lo transcribe, parsea y registra.
+  -->
+  <pre id="data" style="padding:2rem;font-family:ui-monospace,monospace;"></pre>
+  <script>
+    (async () => {
+      try {
+        const r = await fetch("/api/dashboard");
+        document.getElementById("data").textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (e) {
+        document.getElementById("data").textContent = "Error: " + e.message;
+      }
+    })();
+  </script>
+</body>
+</html>

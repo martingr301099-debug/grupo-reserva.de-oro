@@ -1,0 +1,26 @@
+{
+  "name": "flujo-capital",
+  "version": "0.1.0",
+  "description": "Flujo de capital del proyecto con registro por WhatsApp (texto + audio) y parser con Claude.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "migrate": "node server/db.js --migrate",
+    "seed": "node server/db.js --seed"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "better-sqlite3": "^11.3.0",
+    "csv-stringify": "^6.5.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "openai": "^4.67.0",
+    "pdfkit": "^0.15.0",
+    "twilio": "^5.3.0"
+  }
+}
